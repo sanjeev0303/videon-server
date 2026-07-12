@@ -1,6 +1,7 @@
 import cors from 'cors';
 import express, { type Express } from 'express';
 import helmet from 'helmet';
+import morgan from 'morgan';
 import { appConfig } from './config';
 import { errorHandler, notFoundHandler } from './middleware';
 import { createRoutes } from './routes';
@@ -12,6 +13,7 @@ export const createExpressApp = (): Express => {
   app.disable('x-powered-by');
   app.use(helmet());
   app.use(cors());
+  app.use(morgan('dev'));
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
 
