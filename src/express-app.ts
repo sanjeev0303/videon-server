@@ -26,6 +26,10 @@ export const createExpressApp = (): Express => {
     );
   });
 
+  app.get(`${appConfig.apiPrefix}/health`, (_request, response) => {
+    response.status(200).json({ status: 'ok', message: 'Healthy' });
+  });
+
   app.use(appConfig.apiPrefix, createRoutes());
   app.use(notFoundHandler);
   app.use(errorHandler);
