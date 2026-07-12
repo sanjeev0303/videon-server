@@ -23,7 +23,7 @@ export class ApiKeyRepository implements IApiKeyRepository {
 
     async findByUserId(userId: string): Promise<Partial<ApiKey>[]> {
         return await prisma.apiKey.findMany({
-            where: { user_id: userId },
+            where: { user_id: userId, revoked_at: null },
             select: {
                 id: true,
                 prefix: true,
