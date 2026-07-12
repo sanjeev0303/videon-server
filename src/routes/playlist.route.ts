@@ -10,9 +10,10 @@ export const createPlaylistRouter = (): Router => {
     const playlistController = new PlaylistController(playlistService);
 
     const router = Router();
-    
+
     // Apply Clerk middleware to all playlist routes
     router.use(clerkAuthMiddleware);
+
 
     router.post('/', playlistController.create);
     router.get('/', playlistController.findAll);

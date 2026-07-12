@@ -32,6 +32,8 @@ export const errorHandler = (
 
   const message = error instanceof Error ? error.message : 'Internal server error';
 
+  console.error('[errorHandler] Error:', error);
+
   response.status(500).json({
     message,
     statusCode: 500,
