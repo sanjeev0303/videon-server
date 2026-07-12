@@ -5,12 +5,10 @@ import { ApiKeyRepository } from '../repositories';
 
 import { clerkAuthMiddleware } from '../middleware';
 
-export const createRoutes = (): Router => {
+export const createApiKeyRouter = (): Router => {
   const apiKeyRepository = new ApiKeyRepository();
   const apiKeyService = new ApiKeyService(apiKeyRepository);
   const apiKeyController = new ApiKeyController(apiKeyService);
-
-  const router = Router();
 
   const apiKeyRouter = Router();
   
@@ -24,7 +22,5 @@ export const createRoutes = (): Router => {
   apiKeyRouter.delete('/:id', apiKeyController.delete);
   apiKeyRouter.post('/:id/regenerate', apiKeyController.regenerate);
 
-  router.use('/api-keys', apiKeyRouter);
-
-  return router;
+  return apiKeyRouter;
 };

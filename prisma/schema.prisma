@@ -21,3 +21,15 @@ model ApiKey {
     revoked_at   DateTime?
     expires_at   DateTime?
 }
+
+model Playlist {
+    id           String    @id @default(uuid())
+    user_id      String
+    name         String
+    description  String?
+    limit        Int       @default(10) @map("playlist_limit")
+    totalVideos  Int?      @default(0)
+    created_at   DateTime? @db.Timestamptz()
+
+    @@map("playlist")
+}
