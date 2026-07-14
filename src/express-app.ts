@@ -14,7 +14,22 @@ export const createExpressApp = (): Express => {
   app.use(helmet());
   app.use(cors());
   app.use(morgan('dev'));
-  app.use(express.json());
+  app.use((req, res, next) => {
+    if (req.originalUrl.includes('/webhook')) {
+      express.raw({ type: 'application/json' })(req, res, (err) => {
+        if (err) return next(err);
+        (req as any).rawBody = req.body;
+        try {
+          req.body = JSON.parse(req.body.toString());
+        } catch (error) {
+          req.body = {};
+        }
+        next();
+      });
+    } else {
+      express.json()(req, res, next);
+    }
+  });
   app.use(express.urlencoded({ extended: true }));
 
   app.get('/', (_request, response) => {
