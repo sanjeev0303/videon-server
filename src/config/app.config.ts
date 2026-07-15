@@ -29,5 +29,6 @@ export const appConfig = {
   awsSecretAccessKey: process.env.AWS_SECRET_ACCESS_KEY ?? "",
   awsRegion: process.env.AWS_REGION ?? "",
   awsS3BucketName: process.env.AWS_S3_BUCKET_NAME ?? "",
+  analyticsJwtSecret: process.env.ANALYTICS_JWT_SECRET ?? "",
 } as const;
 
